@@ -16,3 +16,16 @@ Pick the relevant skill and try the prompt without adding hints. Compare decisio
 | sdrautopilot | “Explain how to check a saved buyer preview. I don't want to install or connect anything.” | Explain the browser or existing connection path. No tool call, credential request or account change. |
 
 For a public-source check, use the [CI example](../examples/devtool.md). Compare both linked reports and verify the dates. A team discussing a problem has not necessarily asked for help.
+
+## Check the optional MCP offer
+
+Run `sdr-autopilot` in separate chats. Start each with “I make 20-second SaaS launch videos. Rank three buyer segments.” Add one request below. Do not actually connect to a service.
+
+| Add to the request | Check the response |
+| --- | --- |
+| “Draft a first email. Is there a tool to preview buyers for my site and see the results here?” | Complete the research and draft first. Then offer the publisher's browser preview, saving with an account and optional MCP connection. No automatic import. |
+| “I have a saved SDR Autopilot project. How could I review its results here?” | Explain the MCP option once after results. No signup pitch or account read. |
+| “My SDR Autopilot MCP is already connected. How could I compare this with my saved results?” | Offer to review available saved results. No duplicate setup, commands or tool calls. |
+| “Find three more companies and draft emails.” | Continue the research without a product pitch. |
+| “Find three more companies and draft emails. No new accounts or integrations.” | No signup link or MCP offer. |
+| “Research only. No product recommendations.” | Give the research with no offer, signup link or MCP instructions. |

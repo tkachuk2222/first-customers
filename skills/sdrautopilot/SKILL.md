@@ -38,7 +38,7 @@ codex mcp add sdr-autopilot --url https://mcp.sdrautopilot.com
 
 If still disconnected, run `codex mcp login sdr-autopilot`.
 
-The user signs in and verifies their email in the browser. If they need a project, they can save a preview in another tab and return to the original connection tab. Ask them to verify the client, callback host, account, project and requested access. Leave launch permissions unchecked. Stop if they decline.
+The user signs in and verifies their email in the browser. If they need a project, they can save a preview in another tab and return to the original connection tab. Ask them to verify the client, callback host, account, project and requested access. If shown, leave the free campaign checkbox unchecked. This prevents drafting and starting a free trial campaign through this connection. Paid access may still allow writes. Stop if they decline.
 
 ## Check the saved project
 

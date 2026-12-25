@@ -51,8 +51,17 @@ def main():
                     require(target.is_relative_to(path.parent), f"{path}: external file dependency")
 
     remote, = json.loads(read(ROOT / "server.json"))["remotes"]
-    guide = read(ROOT / "skills/sdrautopilot/SKILL.md")
-    require(remote["type"] == "streamable-http" and remote["url"] in guide, "Check MCP setup")
+    require(remote["type"] == "streamable-http", "Check MCP transport")
+    commands = (
+        f"claude mcp add --transport http sdr-autopilot {remote['url']}",
+        f"codex mcp add sdr-autopilot --url {remote['url']}",
+    )
+    guide = "skills/sdrautopilot/SKILL.md"
+    for path, doc in (("README.md", readme), (guide, read(ROOT / guide))):
+        for command in commands:
+            require(f"```sh\n{command}\n```" in doc, f"{path}: expected shell example for {command}")
+        for step in ("`/mcp`", "`codex mcp login sdr-autopilot`"):
+            require(step in doc, f"{path}: missing {step}")
     print(f"Checked {len(names)} skill packages, documentation links and MCP metadata.")
 
 

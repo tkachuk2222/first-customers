@@ -1,24 +1,57 @@
 # First Customers
 
-**You shipped. Who should you email first?** · Agent skills by SDR Autopilot
+**Who would buy what you just built?** Six agent skills by SDR Autopilot for B2B customer research and outreach drafts.
 
-Give your AI agent a public URL, a README or a short pitch. Get three buyer segments ranked and one email grounded in what you found. With web access, research up to five companies. Offline, get search queries and a way to qualify each match.
+Give your agent a README, public URL or short pitch. Get three buyer segments ranked, reasons to rule companies out and a first email. With web access, research up to five companies. Offline, get search queries and qualification checks. **No SDR Autopilot account or MCP setup required.**
 
-[Try a prompt](#try-it) · [See the research](examples/devtool.md) · [Browse six skills](#choose-a-skill) · [Optional MCP setup](skills/sdrautopilot/SKILL.md)
+> **Example** · “I built a tool that groups recurring CI failures. Who still checks them by hand?”
+>
+> [GitLab's triage report](https://gitlab.com/gitlab-org/gitlab/-/work_items/603296) links two failures to one issue and credits Claude Code. Before pitching, ask how much manual checking remained. [See the evidence and draft email](examples/devtool.md).
 
 ## Try it
 
-From the folder of the project you want to sell, install the main skill with the [skills CLI](https://github.com/vercel-labs/skills). This requires Node.js 22.20 or newer. Choose your agent if prompted. For a no-install option, see below.
+Run the [skills CLI](https://github.com/vercel-labs/skills) in your project folder with Node.js 22.20 or newer. Choose your agent if prompted.
 
 ```sh
 npx skills add tkachuk2222/first-customers --skill sdr-autopilot
 ```
 
-Open a new chat in Claude Code, Codex or another compatible agent. In the project you want to sell, ask:
+Open a new chat in Claude Code, Codex or another compatible agent and try this prompt.
 
-> Use sdr-autopilot. Read only my README. Who would buy this? Rank three specific buyer groups. Search public sources using generic terms, without uploading my README. Show me evidence for each match, one reason to walk away and the first email you'd write. Don't send anything.
+> Use sdr-autopilot. Based on my README, who should I talk to first? Search public sources using generic terms. Keep my README private. Show me one reason to walk away and draft the first email. Don't send it.
 
-**Prefer to try it without installing?** Open the [skill instructions](skills/sdr-autopilot/SKILL.md), copy the Markdown into your chat and add your pitch. No SDR Autopilot account or API key is needed for research. Your agent's usage limits apply.
+**No install?** Copy the [skill instructions](skills/sdr-autopilot/SKILL.md) into your chat and add a short pitch. Your agent's usage limits apply.
+
+<details>
+<summary><strong>Optional · Connect SDR Autopilot via MCP in Claude Code or Codex</strong></summary>
+
+Use the connection to check saved buyer categories or campaign results from your chat. If you already connected the right project, reuse it. New here? [Preview buyers for your website](https://sdrautopilot.com/signup?utm_source=github&utm_medium=readme&utm_campaign=first_customers) for free. The preview masks contact details and sends no outreach. Create an account to save it. Your chat research stays separate.
+
+Choose **one** client. Review the account, project and permissions in the browser. If shown, leave the free campaign checkbox unchecked to prevent drafting and launching a trial campaign through this connection. Paid projects may still allow writes. If you need strictly read-only access, use the dashboard instead.
+
+**Claude Code**
+
+```sh
+claude mcp add --transport http sdr-autopilot https://mcp.sdrautopilot.com
+```
+
+Open `/mcp` in Claude Code and authenticate.
+
+**Codex CLI**
+
+```sh
+codex mcp add sdr-autopilot --url https://mcp.sdrautopilot.com
+```
+
+If prompted or still disconnected, run `codex mcp login sdr-autopilot`.
+
+After connecting, replace `example.com` with your project domain and try this prompt.
+
+> In SDR Autopilot, show me the saved buyer categories for example.com, if available. Don't create or send anything.
+
+[Setup and permissions](skills/sdrautopilot/SKILL.md) · [MCP documentation](https://sdrautopilot.com/docs/mcp)
+
+</details>
 
 ## What a useful answer looks like
 
@@ -47,7 +80,7 @@ The product is fictional. The [dated research snapshot](examples/devtool.md) exp
 
 ## Choose a skill
 
-Each folder stands alone. To install another skill, replace `sdr-autopilot` in the command above with its name.
+Each folder stands alone. In the [`npx skills add` command](#try-it), change only the name after `--skill`.
 
 | Skill | Ask your agent |
 | --- | --- |
@@ -62,12 +95,6 @@ Each folder stands alone. To install another skill, replace `sdr-autopilot` in t
 
 - These are Markdown instructions. They don't install a service, collect leads in the background or send messages.
 - Public research depends on your agent's browsing tools. Without evidence, expect search queries and qualification checks. Use public inputs or redact confidential details before sharing them with an agent.
-- The [optional MCP guide](skills/sdrautopilot/SKILL.md) limits the agent to reading results. The [hosted server](server.json) can also support actions like starting campaigns, depending on your account. Review permissions before connecting.
-
-## Want more buyer matches?
-
-[**Preview potential customers for your website →**](https://sdrautopilot.com/signup?utm_source=github&utm_medium=readme&utm_campaign=first_customers)
-
-SDR Autopilot publishes these skills. Enter your website for a free, masked preview, then create an account if you want to save it. Your agent's research stays separate. The preview sends no outreach.
+- The [MCP guide](skills/sdrautopilot/SKILL.md) explains the difference between asking an agent to read results and granting it access to your project.
 
 [Connection guide](https://sdrautopilot.com/skill.md) · [MCP documentation](https://sdrautopilot.com/docs/mcp) · [Checks for contributors](tests/README.md) · [MIT license](LICENSE)
