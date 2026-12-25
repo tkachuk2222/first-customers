@@ -1,9 +1,9 @@
 ---
-name: find-first-customers
+name: sdr-autopilot
 description: Find the first B2B customers for a product or service from a website, README or short pitch. Use when a founder asks who would buy this, where to find early adopters, which companies to approach first, or how to turn a launch into sales conversations.
 ---
 
-# Find first customers
+# SDR Autopilot · Find first customers
 
 Deliver a short, defensible answer to “Who should I talk to first, and why?” Work in the user's language. No account or integration is required. Do only the parts requested.
 

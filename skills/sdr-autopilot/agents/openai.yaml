@@ -1,0 +1,4 @@
+interface:
+  display_name: "SDR Autopilot"
+  short_description: "Rank buyer segments and check real company evidence"
+  default_prompt: "Use $sdr-autopilot to turn my public product description into a shortlist and a first email."

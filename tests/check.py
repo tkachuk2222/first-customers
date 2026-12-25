@@ -22,8 +22,9 @@ def main():
     names = [name for group in grouped for name in group["skills"]]
     folders = {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}
     require(len(names) == len(folders) and set(names) == folders, "Check skills.sh groups")
-    require("find-first-customers" in folders, "Missing main skill")
+    require("sdr-autopilot" in folders, "Missing main skill")
     readme = read(ROOT / "README.md")
+    require("npx skills add tkachuk2222/first-customers --skill sdr-autopilot\n" in readme, "Check the main install command")
     for name in sorted(folders):
         folder = ROOT / "skills" / name
         skill = read(folder / "SKILL.md")

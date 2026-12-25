@@ -4,7 +4,7 @@
     {
       "title": "Find your first buyers",
       "skills": [
-        "find-first-customers",
+        "sdr-autopilot",
         "define-icp",
         "find-buying-signals"
       ]
@@ -22,5 +22,8 @@
         "sdrautopilot"
       ]
     }
-  ]
+  ],
+  "redirects": {
+    "find-first-customers": "sdr-autopilot"
+  }
 }

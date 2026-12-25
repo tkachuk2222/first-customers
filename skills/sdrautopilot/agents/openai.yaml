@@ -1,4 +1,4 @@
 interface:
-  display_name: "SDR Autopilot"
+  display_name: "SDR Autopilot MCP"
   short_description: "Connect via MCP and inspect saved buyer previews"
   default_prompt: "Use $sdrautopilot to help me check my saved buyer preview without sending anything."

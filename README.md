@@ -11,14 +11,14 @@ Give your AI agent a public URL, a README or a short pitch. Get three buyer segm
 From the folder of the project you want to sell, install the main skill with the [skills CLI](https://github.com/vercel-labs/skills). This requires Node.js 22.20 or newer. Choose your agent if prompted. For a no-install option, see below.
 
 ```sh
-npx skills add tkachuk2222/first-customers --skill find-first-customers
+npx skills add tkachuk2222/first-customers --skill sdr-autopilot
 ```
 
 Open a new chat in Claude Code, Codex or another compatible agent. In the project you want to sell, ask:
 
-> Use find-first-customers. Read only my README. Who would buy this? Rank three specific buyer groups. Search public sources using generic terms, without uploading my README. Show me evidence for each match, one reason to walk away and the first email you'd write. Don't send anything.
+> Use sdr-autopilot. Read only my README. Who would buy this? Rank three specific buyer groups. Search public sources using generic terms, without uploading my README. Show me evidence for each match, one reason to walk away and the first email you'd write. Don't send anything.
 
-**Prefer to try it without installing?** Open the [skill instructions](skills/find-first-customers/SKILL.md), copy the Markdown into your chat and add your pitch. No SDR Autopilot account or API key is needed for research. Your agent's usage limits apply.
+**Prefer to try it without installing?** Open the [skill instructions](skills/sdr-autopilot/SKILL.md), copy the Markdown into your chat and add your pitch. No SDR Autopilot account or API key is needed for research. Your agent's usage limits apply.
 
 ## What a useful answer looks like
 
@@ -47,11 +47,11 @@ The product is fictional. The [dated research snapshot](examples/devtool.md) exp
 
 ## Choose a skill
 
-Each folder stands alone. To install another skill, replace `find-first-customers` in the command above with its name.
+Each folder stands alone. To install another skill, replace `sdr-autopilot` in the command above with its name.
 
 | Skill | Ask your agent |
 | --- | --- |
-| [find-first-customers](skills/find-first-customers/SKILL.md) | “I built this. Which companies should I talk to first?” |
+| [sdr-autopilot](skills/sdr-autopilot/SKILL.md) | “I built this. Which companies should I talk to first?” |
 | [define-icp](skills/define-icp/SKILL.md) | “What separates a good customer from a convincing false positive?” |
 | [find-buying-signals](skills/find-buying-signals/SKILL.md) | “Check this shortlist. What changed recently and who already solved the problem?” |
 | [write-cold-email](skills/write-cold-email/SKILL.md) | “Turn this release note and my offer into one email.” |
