@@ -10,6 +10,10 @@ Give your agent a README, public URL or short pitch. Get three buyer segments ra
 
 ## Try it
 
+**Using ChatGPT?** [Try three prompts in a regular chat](examples/chatgpt.md). Find the buyer, rule out a company that looks perfect on paper and draft an email for the better fit. No plugin, code or SDR Autopilot account needed.
+
+**Using Claude Code, Codex or another skills client?**
+
 Run the [skills CLI](https://github.com/vercel-labs/skills) in your project folder with Node.js 22.20 or newer. Choose your agent if prompted.
 
 ```sh
