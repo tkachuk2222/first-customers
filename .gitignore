@@ -1,0 +1,10 @@
+.env
+.env.*
+node_modules/
+.DS_Store
+__pycache__/
+.agents/
+.claude/
+.codex/
+.mcp.json
+skills-lock.json

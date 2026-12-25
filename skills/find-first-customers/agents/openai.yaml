@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find First Customers"
+  short_description: "Rank buyer segments and check real company evidence"
+  default_prompt: "Use $find-first-customers to turn my public product description into a shortlist and a first email."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cold Email Audit"
+  short_description: "Check claims and rewrite an existing email"
+  default_prompt: "Use $cold-email-audit to review my draft against my source notes and revise it."

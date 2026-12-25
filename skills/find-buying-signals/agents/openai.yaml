@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find Buying Signals"
+  short_description: "Check which companies have a reason to change"
+  default_prompt: "Use $find-buying-signals to verify timing and contrary evidence for my shortlist."

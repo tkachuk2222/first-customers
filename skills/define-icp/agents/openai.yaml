@@ -1,0 +1,4 @@
+interface:
+  display_name: "Define an ICP"
+  short_description: "Choose buyers and disqualify weak matches"
+  default_prompt: "Use $define-icp to narrow my buyer profile and list reasons to pass."

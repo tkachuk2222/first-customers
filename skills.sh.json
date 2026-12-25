@@ -1,0 +1,26 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Find your first buyers",
+      "skills": [
+        "find-first-customers",
+        "define-icp",
+        "find-buying-signals"
+      ]
+    },
+    {
+      "title": "Write the first email",
+      "skills": [
+        "write-cold-email",
+        "cold-email-audit"
+      ]
+    },
+    {
+      "title": "Connect SDR Autopilot",
+      "skills": [
+        "sdrautopilot"
+      ]
+    }
+  ]
+}

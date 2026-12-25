@@ -1,0 +1,59 @@
+"""Check this repository's portable skill packages without network access."""
+
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def main():
+    grouped = json.loads(read(ROOT / "skills.sh.json"))["groupings"]
+    names = [name for group in grouped for name in group["skills"]]
+    folders = {p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}
+    require(len(names) == len(folders) and set(names) == folders, "Check skills.sh groups")
+    require("find-first-customers" in folders, "Missing main skill")
+    readme = read(ROOT / "README.md")
+    for name in sorted(folders):
+        folder = ROOT / "skills" / name
+        skill = read(folder / "SKILL.md")
+        header, sep, body = skill.partition("\n---\n")
+        require(header.startswith("---\n") and sep and body.strip(), f"{name}: missing instructions")
+        # This project uses one plain line per field in its small frontmatter block.
+        fields = dict(line.split(": ", 1) for line in header.splitlines()[1:] if line.strip())
+        require(fields.get("name") == name and fields.get("description"), f"{name}: check metadata")
+        require(f"(skills/{name}/SKILL.md)" in readme, f"{name}: missing README link")
+        ui = read(folder / "agents" / "openai.yaml")
+        require(f"${name} " in ui, f"{name}: check suggested prompt")
+
+    for path in ROOT.rglob("*.md"):
+        if any(part in {".git", "node_modules"} for part in path.relative_to(ROOT).parts):
+            continue
+        for href in re.findall(r"\]\(([^)\s]+)\)", read(path)):
+            url = urlsplit(href)
+            if url.scheme:
+                require(url.scheme == "https" and url.hostname, f"{path}: expected HTTPS")
+            elif url.path:
+                target = (path.parent / url.path).resolve()
+                require(target.is_relative_to(ROOT) and target.is_file(), f"{path}: missing {href}")
+                if path.name == "SKILL.md":
+                    require(target.is_relative_to(path.parent), f"{path}: external file dependency")
+
+    remote, = json.loads(read(ROOT / "server.json"))["remotes"]
+    guide = read(ROOT / "skills/sdrautopilot/SKILL.md")
+    require(remote["type"] == "streamable-http" and remote["url"] in guide, "Check MCP setup")
+    print(f"Checked {len(names)} skill packages, documentation links and MCP metadata.")
+
+
+if __name__ == "__main__":
+    main()

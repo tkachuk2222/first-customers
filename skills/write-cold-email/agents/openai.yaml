@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write a Cold Email"
+  short_description: "Draft an email from an offer and a verified detail"
+  default_prompt: "Use $write-cold-email to turn my offer and prospect notes into a first email."
