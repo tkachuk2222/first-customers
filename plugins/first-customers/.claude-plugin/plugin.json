@@ -1,0 +1,18 @@
+{
+  "name": "first-customers",
+  "displayName": "First Customers",
+  "version": "1.0.0",
+  "description": "Find likely buyers for a B2B product. Compare segments, check what changed at a company and draft a first email grounded in evidence.",
+  "author": {
+    "name": "SDR Autopilot",
+    "url": "https://github.com/tkachuk2222"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/tkachuk2222/first-customers",
+  "repository": "https://github.com/tkachuk2222/first-customers",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/tkachuk2222/first-customers/tree/main/plugins/first-customers",
+  "supportUrl": "https://github.com/tkachuk2222/first-customers/issues",
+  "privacyPolicyUrl": "https://github.com/tkachuk2222/first-customers/blob/main/plugins/first-customers/PRIVACY.md",
+  "keywords": ["b2b", "customer-discovery", "sales", "prospecting", "email"]
+}

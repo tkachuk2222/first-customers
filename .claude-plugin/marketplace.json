@@ -1,0 +1,14 @@
+{
+  "name": "first-customers",
+  "metadata": {
+    "description": "B2B customer discovery and email drafting skills for founders."
+  },
+  "owner": { "name": "tkachuk2222" },
+  "plugins": [
+    {
+      "name": "first-customers",
+      "source": "./plugins/first-customers",
+      "description": "Rank B2B buyer segments, check evidence of need and draft a first email."
+    }
+  ]
+}

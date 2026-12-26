@@ -17,6 +17,30 @@ def read(path):
     return path.read_text(encoding="utf-8")
 
 
+def check_claude_plugin(folders):
+    plugin = ROOT / "plugins/first-customers"
+    manifest = json.loads(read(plugin / ".claude-plugin/plugin.json"))
+    listing, = json.loads(read(ROOT / ".claude-plugin/marketplace.json"))["plugins"]
+    require(listing["name"] == manifest["name"] == "first-customers", "Check plugin name")
+    require((ROOT / listing["source"]).resolve() == plugin, "Check marketplace source")
+    require(read(plugin / "LICENSE") == read(ROOT / "LICENSE"), "Check plugin license")
+    expected = folders - {"sdrautopilot"}
+    files = {"README.md", "PRIVACY.md", "LICENSE", ".claude-plugin/plugin.json",
+             ".claude-plugin/icon.png"} | {f"skills/{name}/SKILL.md" for name in expected}
+    actual = {p.relative_to(plugin).as_posix() for p in plugin.rglob("*") if p.is_file()}
+    require(actual == files, f"Unexpected changes to plugin contents: {actual ^ files}")
+    require(manifest["icon"] == "./.claude-plugin/icon.png", "Check icon path")
+    for name in expected:
+        path = f"skills/{name}/SKILL.md"
+        doc = read(plugin / path)
+        require(f"\nname: {name}\n" in doc, f"Check plugin skill {name}")
+        require("https://" not in doc and "mcp" not in doc.lower(), f"Check external links in {name}")
+        if name in {"find-buying-signals", "sdr-autopilot"}:
+            require("explicitly request" in doc, f"Check web research consent in {name}")
+        else:
+            require(doc == read(ROOT / path), f"Sync packaged copy of {name}")
+
+
 def main():
     grouped = json.loads(read(ROOT / "skills.sh.json"))["groupings"]
     names = [name for group in grouped for name in group["skills"]]
@@ -62,7 +86,8 @@ def main():
             require(f"```sh\n{command}\n```" in doc, f"{path}: expected shell example for {command}")
         for step in ("`/mcp`", "`codex mcp login sdr-autopilot`"):
             require(step in doc, f"{path}: missing {step}")
-    print(f"Checked {len(names)} skill packages, documentation links and MCP metadata.")
+    check_claude_plugin(folders)
+    print(f"Checked {len(names)} skill packages, Claude plugin, documentation links and MCP metadata.")
 
 
 if __name__ == "__main__":
