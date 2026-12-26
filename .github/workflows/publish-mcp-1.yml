@@ -1,0 +1,29 @@
+name: Publish SDR Autopilot 1.0.0 to the MCP Registry
+on:
+  push:
+    branches: [publish/mcp-1.0.0]
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'tkachuk2222/first-customers' && github.actor == 'tkachuk2222' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Verify the reviewed public manifest and official publisher
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/tkachuk2222/first-customers/897fc6ea59ba15d7d51f3a4bd9bd6e50f49a6882/server.json -o server.json
+          echo '0e2f716a57ffe1894f739c538235a6ad768ece7ef09f48e2079891d26f81ab92  server.json' | sha256sum --check
+          curl -fsSL --retry 3 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.43/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo 'e648d3fb336d7d80e3a4b3e4cdf34fd3af0aeec7c97f5e3d31ef38ef5f59b4e1  publisher.tar.gz' | sha256sum --check
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate
+      - name: Publish only the validated server metadata
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing
