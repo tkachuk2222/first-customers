@@ -10,12 +10,19 @@ Give your agent a README, public URL or short pitch. Get three buyer segments ra
 
 ## Try it
 
-**Using Claude Code?** Get the [First Customers plugin](plugins/first-customers/README.md) with five research and drafting skills. It works without connecting an account. In Claude Code, run these two commands in order.
+**Using Claude?** Open [First Customers in the Claude Directory](https://claude.ai/customize/plugins/id/46ce835a-46d8-417d-ae08-3265a41676b4%40anthropic-plugin-directory?via=directory) and select **Add**. The plugin includes [five research and drafting skills](plugins/first-customers/README.md). No SDR Autopilot account or MCP connection is required.
+
+<details>
+<summary>Alternative installation from GitHub for Claude Code</summary>
+
+Run these two commands in order if you prefer to install from GitHub.
 
 ```text
 /plugin marketplace add tkachuk2222/first-customers
 /plugin install first-customers@first-customers
 ```
+
+</details>
 
 Try “I built a tool that groups recurring CI failures. Who should I interview first? Give me one reason to rule each team out.” For individual skills or the separate account connection guide, use the options below.
 
