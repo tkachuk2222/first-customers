@@ -13,3 +13,9 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tests/check.py
+      - run: python3 market/test_build.py
+      - run: python3 openai/test_package.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test market/*.test.mjs

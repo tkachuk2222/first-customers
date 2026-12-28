@@ -28,6 +28,8 @@ Try “I built a tool that groups recurring CI failures. Who should I interview 
 
 **Using ChatGPT?** [Try three prompts in a regular chat](examples/chatgpt.md). Find the buyer, rule out a company that looks perfect on paper and draft an email for the better fit. No plugin, code or SDR Autopilot account needed.
 
+**Comparing U.S. markets?** The [First Customers market planner](market/README.md) for ChatGPT and Codex compares states using 2023 Census data. For example, California had 358 CPA office locations with 20–99 employees and Texas had 204. Use those counts to pick a market to investigate. They tell you nothing about which offices want to buy. [Privacy](PRIVACY-OPENAI.md) · [Terms](openai/TERMS.md)
+
 **Using Claude Code, Codex or another skills client?**
 
 Run the [skills CLI](https://github.com/vercel-labs/skills) in your project folder with Node.js 22.20 or newer. Choose your agent if prompted.
