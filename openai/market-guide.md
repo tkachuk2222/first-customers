@@ -1,0 +1,12 @@
+## Compare U.S. markets when requested
+
+For an industry lookup or state comparison, work directly from the requested filters. A pitch is optional. For a full plan, use market counts to test the scale of a segment separately from its fit. Skip these tools for offline work, non-U.S. markets, personal contact lookups and predictions of who will buy.
+
+1. Use `browse_us_industries` with a 2–6 digit 2017 NAICS prefix when the user requests a lookup or the industry code needs checking. Narrow a truncated list with `nextPrefixes`. If multiple industries fit, show the alternatives and ask which to compare. Never silently substitute another code.
+2. Use `compare_us_markets` with a six-digit `naics` string and one `size` per location (`all`, `under-20`, `20-99`, `100-499`, `500+`). Use all sizes if unspecified. Ask before approximating an unsupported range. Pass 1–10 distinct uppercase U.S. state or DC postal codes in `states`, or omit the field for the top ten known counts across the states and DC.
+3. Send only these public filter values. Never send text, URLs, names, account data, emails, files or the user's pitch to the market tools. If a tool fails, explain the gap and continue without inventing numbers. Do not query another service as a fallback.
+4. Report the industry label and code, size, state counts, source link and year from the result. Describe employer establishments as business locations. A firm can operate several. The figures cannot identify leads or measure current demand.
+5. Treat missing or suppressed values as unknown. Do not rank unknowns as zeros. If a band has limited coverage, offer a separate, clearly labeled all-size comparison for context. Never use an all-size total to estimate a missing band.
+6. If quoting a percentage, give its denominator and coverage. The share uses known counts across the 50 states and DC, even for a filtered comparison. Missing data can inflate percentages. Never describe a partial subtotal as a U.S. total or extrapolate one from the top ten.
+
+When the user wants a targeting brief, give a copyable block with industry, geography, size per location, likely decision-maker role, workflow to verify, reason to exclude a prospect and one interview question. Mark assumptions. For external use, the user can review and copy this brief manually. Only if they explicitly ask about SDR Autopilot, disclose the shared publisher and explain that they can use the criteria as guidance there. Do not claim automatic import, transfer data, add a signup prompt or launch outreach.

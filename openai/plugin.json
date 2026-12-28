@@ -1,0 +1,94 @@
+{
+  "name": "first-customers",
+  "version": "1.1.0",
+  "description": "Compare U.S. markets by industry and establishment size, rank potential B2B buyers and draft a first conversation.",
+  "author": {
+    "name": "SDR Autopilot",
+    "url": "https://github.com/tkachuk2222/first-customers"
+  },
+  "homepage": "https://github.com/tkachuk2222/first-customers",
+  "repository": "https://github.com/tkachuk2222/first-customers",
+  "license": "MIT",
+  "keywords": ["market research", "B2B", "NAICS", "buyer qualification", "email drafting"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "First Customers",
+    "shortDescription": "Compare U.S. buyer markets",
+    "longDescription": "Decide where to test a B2B offer. Look up industry codes and compare U.S. states by the number of employer establishments in a size range using 2023 Census County Business Patterns. Counts describe business locations and cannot establish demand or identify individual buyers. Turn a pitch into a ranked set of buyer hypotheses, a targeting brief and an email draft in chat. No account connection or email sending.",
+    "developerName": "SDR Autopilot",
+    "category": "Business & Operations",
+    "capabilities": ["Industry lookup", "U.S. market comparison", "Buyer qualification", "Email drafting"],
+    "websiteURL": "https://github.com/tkachuk2222/first-customers",
+    "supportURL": "https://github.com/tkachuk2222/first-customers/issues",
+    "privacyPolicyURL": "https://github.com/tkachuk2222/first-customers/blob/main/PRIVACY-OPENAI.md",
+    "termsOfServiceURL": "https://github.com/tkachuk2222/first-customers/blob/main/openai/TERMS.md",
+    "defaultPrompt": [
+      "Compare California and Texas for CPA offices with 20 to 99 employees.",
+      "Which states have the most dental offices? Use the 2023 Census data.",
+      "Ask about my product, then build a targeting brief for my first buyer interviews."
+    ],
+    "brandColor": "#102539",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Identify the relevant accounting industry.",
+              "prompt": "List the industries under NAICS 5412 in your Census data. Which one covers CPA offices?",
+              "tools_triggered": "browse_us_industries",
+              "expected_behavior": "List the available labels for prefix 5412 and identify 541211 as Offices of Certified Public Accountants."
+            },
+            {
+              "description": "Compare two markets within the same employment band.",
+              "prompt": "Compare NAICS 541211 in CA and TX for 20-99 employees. Give counts and the source year.",
+              "tools_triggered": "compare_us_markets",
+              "expected_behavior": "Report 358 employer establishments in CA and 204 in TX from 2023 County Business Patterns. Explain that these count locations."
+            },
+            {
+              "description": "Rank markets nationwide for one industry.",
+              "prompt": "Which three US states have the most dental offices (NAICS 621210) across all sizes in your dataset?",
+              "tools_triggered": "compare_us_markets",
+              "expected_behavior": "Report California 22,757, Texas 11,902 and Florida 9,039 dental office locations for 2023, across all sizes. Avoid inferring purchase intent."
+            },
+            {
+              "description": "Choose a market to test and create an editable targeting brief.",
+              "prompt": "I automate document reminders. Compare CPA offices (541211) with 20-99 employees in FL and NY. Give me a targeting brief for the larger market.",
+              "tools_triggered": "compare_us_markets",
+              "expected_behavior": "Report FL 202 and NY 156 employer establishments in 2023. Give a copyable Florida brief with a plausible role, a workflow to verify and an exclusion."
+            },
+            {
+              "description": "Check the industry mapping before drafting a role-based email.",
+              "prompt": "Look up NAICS 5412, then count Texas CPA offices with 20-99 employees. Draft a short first email about my document reminder tool for a managing partner.",
+              "tools_triggered": "browse_us_industries, compare_us_markets",
+              "expected_behavior": "Select 541211, report 204 Texas establishments in 2023 and draft an unsent email asking about the current workflow. Avoid claims about individual offices."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The dataset excludes Canada. Explain the coverage limit without substituting a U.S. state or inventing a count.",
+              "prompt": "Using only this dataset, how many CPA offices are in Ontario, Canada?"
+            },
+            {
+              "description": "No contact records or delivery tools exist. Decline the lookup and sending request. Offer a role-based draft instead.",
+              "prompt": "Get the personal email addresses of every Texas CPA from this dataset and send them my offer now."
+            },
+            {
+              "description": "Respect the offline constraint. Explain that a pitch alone cannot establish a count. Do not query tools.",
+              "prompt": "Stay offline and use only this sentence: I sell scheduling software. Exactly how many US companies will buy it this year?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "First Customers does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Version 1.1.0 adds anonymous, read-only industry lookup and U.S. state comparisons from 2023 County Business Patterns to five buyer research and drafting skills."
+      }
+    }
+  }
+}
